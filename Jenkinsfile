@@ -1,5 +1,8 @@
 pipeline {
     agent any
+    triggers {
+        pollSCM('H/2 * * * *')   // check the repo every ~2 minutes
+    }
     stages {
         stage('Checkout info') {
             steps {
