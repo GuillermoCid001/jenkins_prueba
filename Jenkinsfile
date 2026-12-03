@@ -13,13 +13,13 @@ pipeline {
                 sh 'echo "running tests..." && exit 0'
             }
         }
-    }
-            stage('Build') {
+        stage('Build') {
             steps {
                 sh 'echo "building version ${BUILD_NUMBER}" > build.txt'
                 sh 'cat build.txt'
             }
         }
+    }
     post {
         success { echo 'All green' }
         failure { echo 'Something failed' }
